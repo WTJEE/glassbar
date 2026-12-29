@@ -118,3 +118,7 @@ Xera speaks Polish and runs entirely on your Mac: nothing you say leaves it.
 ## Third-party code
 
 `toolbox/LICENSE-HiddenBar` (MIT) and `toolbox/LICENSE-speech-swift` (Apache-2.0) cover the parts they name.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The third-party parts above keep their own licenses.
