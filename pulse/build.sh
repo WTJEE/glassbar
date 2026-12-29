@@ -19,6 +19,9 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
+# The version comes from $VERSION, else the newest git tag (v1.2 -> 1.2), else 1.0.
+V=${VERSION:-$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//')}
+plutil -replace CFBundleShortVersionString -string "${V:-1.0}" "$APP/Contents/Info.plist"
 # A steady signature keeps the permissions you gave across rebuilds; without the certificate it is ad hoc.
 SIGN="menubits local signing"
 security find-certificate -c "$SIGN" >/dev/null 2>&1 || SIGN=-
